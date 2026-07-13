@@ -108,7 +108,7 @@ interface DashboardProps {
   onReset: () => void;
 }
 
-// Utilidad para dar formato a fechas para la API de SolarEdge: YYYY-MM-DD hh:mm:ss
+// Utility to format dates for the SolarEdge API: YYYY-MM-DD hh:mm:ss
 const formatDateForApi = (date: Date) => {
   const pad = (n: number) => n.toString().padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
@@ -127,7 +127,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
     try {
       let weatherData = null;
       try {
-        // Coordenadas por defecto (Barcelona). Cambia esto para tu localidad si haces un fork del repositorio.
+        // Default coordinates (Barcelona). Change this for your location if you fork the repository.
         const WEATHER_LAT = "41.3851"; 
         const WEATHER_LON = "2.1734";
         const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WEATHER_LAT}&longitude=${WEATHER_LON}&current=temperature_2m,is_day,weather_code`);
@@ -184,7 +184,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
 
       if (siteId === 'DEMO') {
         setTimeout(() => {
-          // Generar datos ficticios para el gráfico
+          // Generate mock data for the chart
           const mockChartData = [];
           for (let i = 0; i < 24; i++) {
             mockChartData.push({
@@ -363,7 +363,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
             </div>
           </div>
 
-          {/* SECCIÓN 1: Flujo en Tiempo Real */}
+          {/* SECTION 1: Real-Time Power Flow */}
           <h3 style={{ margin: '1rem 0', color: 'var(--text-muted)' }}>Flujo de potencia</h3>
           <div className="dashboard-grid compact-grid">
             <div className="glass-panel metric-card solar compact-card">
@@ -401,7 +401,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
             </div>
           </div>
 
-          {/* SECCIÓN 1.5: Balance de Potencia (Día Actual) */}
+          {/* SECTION 1.5: Power Balance (Current Day) */}
           <h3 style={{ margin: '2rem 0 1rem', color: 'var(--text-muted)' }}>Potencia (Acumulado de hoy)</h3>
           <div className="glass-panel potencia-panel">
             {(() => {
@@ -440,7 +440,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
             })()}
           </div>
 
-          {/* SECCIÓN 2: Resumen Histórico */}
+          {/* SECTION 2: Historical Summary */}
           <div className="dashboard-grid compact-grid">
             <div className="glass-panel compact-card">
               <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '8px' }}>
@@ -473,7 +473,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
             </div>
           </div>
 
-          {/* SECCIÓN 3: Gráfico Interactivo de las Últimas 24h */}
+          {/* SECTION 3: Interactive 24h Chart */}
           <h3 style={{ margin: '2rem 0 1rem', color: 'var(--text-muted)' }}>Curva de Producción y Consumo (Últimas 24h)</h3>
           <div className="glass-panel chart-panel">
             {data.chartData && data.chartData.length > 0 ? (

@@ -1,32 +1,42 @@
-# React + TypeScript + Vite
+# SolarEdge Pro Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A beautiful, responsive, and advanced web dashboard for monitoring your SolarEdge photovoltaic system in real-time. Built with React, Vite, and Recharts, this dashboard offers a premium glassmorphic UI, real-time power flow animations, and precise weather integration using the Open-Meteo API.
 
-Currently, two official plugins are available:
+## 🌟 Features
+- **Real-Time PV Monitoring:** Instantly track your solar generation, home consumption, and grid status.
+- **Premium UI / UX:** Features a modern glassmorphic design, subtle glowing animations, and responsive mobile-first layouts.
+- **Abstract Weather Graphics:** Built-in custom SVG weather widget that uses the Open-Meteo API to render abstract, glowing weather states (Clear, Rainy, Stormy, etc.) mapped dynamically to your location.
+- **Interactive 24h Charts:** Visualize your day's production versus consumption with interactive area charts.
+- **Demo Mode:** Don't have your API key yet? Run the app in Demo Mode to showcase the UI with simulated solar power flow.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Getting Started
 
-## React Compiler
+### Prerequisites
+- Node.js (v16 or higher recommended)
+- Your SolarEdge Site ID and API Key (you can get these from your installer or the SolarEdge monitoring portal).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Installation
+1. Clone this repository to your local machine.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open your browser and navigate to `http://localhost:5173`. 
+5. Enter your Site ID and API Key when prompted, or click "Demo Mode" to preview the app without credentials.
 
-## Expanding the Oxlint configuration
+### Configuration
+- **Weather Location:** By default, the Open-Meteo API checks the weather in Barcelona. You can change the `WEATHER_LAT` and `WEATHER_LON` variables in `src/App.tsx` to match your exact coordinates.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🛠️ Built With
+- React & TypeScript
+- Vite
+- Recharts (for data visualization)
+- Lucide React (for standard icons)
+- Open-Meteo API (for free, live weather data)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 🔒 Privacy
+This project runs entirely on the client-side. Your SolarEdge API keys are stored securely in your browser's local storage and are never sent to any third-party servers (other than the official SolarEdge API).
