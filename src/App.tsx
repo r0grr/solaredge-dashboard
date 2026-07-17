@@ -407,7 +407,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
                 {Math.abs((data.flow.GRID?.currentPower || 0)).toFixed(2)} <span className="metric-unit">kW</span>
               </div>
               <div className="metric-footer">
-                {(data.flow.GRID?.currentPower || 0) >= 0 ? 'Comprando a la compañía' : 'Vendiendo excedentes'}
+                {data.flow.connections?.some((c: any) => c.to.toLowerCase() === 'grid') ? 'Vendiendo excedentes' : 'Comprando a la compañía'}
               </div>
             </div>
           </div>
