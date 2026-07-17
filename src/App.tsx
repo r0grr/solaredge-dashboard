@@ -244,7 +244,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
         fetch(`/solaredge-api/site/${siteId}/currentPowerFlow?api_key=${apiKey}`),
         fetch(`/solaredge-api/site/${siteId}/overview?api_key=${apiKey}`),
         fetch(`/solaredge-api/site/${siteId}/details?api_key=${apiKey}`),
-        fetch(`/solaredge-api/site/${siteId}/powerDetails?meters=PRODUCTION,CONSUMPTION&startTime=${startStr}&endTime=${endStr}&api_key=${apiKey}`),
+        fetch(`/solaredge-api/site/${siteId}/powerDetails?meters=PRODUCTION,CONSUMPTION&startTime=${todayStartStr}&endTime=${endStr}&api_key=${apiKey}`),
         fetch(`/solaredge-api/site/${siteId}/energyDetails?meters=PRODUCTION,CONSUMPTION,FEEDIN,PURCHASED,SELFCONSUMPTION&timeUnit=DAY&startTime=${todayStartStr}&endTime=${endStr}&api_key=${apiKey}`)
       ]);
       
@@ -261,11 +261,22 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
       const meters = powerJson?.powerDetails?.meters || [];
       const chartMap = new Map();
       
+      // Pre-fill 24h with 15 min intervals to show empty future
+      for (let h = 0; h < 24; h++) {
+        for (let m = 0; m < 60; m += 15) {
+          const timeStr = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`;
+          chartMap.set(timeStr, { time: timeStr, Production: null, Consumption: null });
+        }
+      }
+      
       meters.forEach((meter: any) => {
          meter.values.forEach((v: any) => {
-            const timeStr = v.date.split(' ')[1].substring(0, 5);
-            if (!chartMap.has(timeStr)) chartMap.set(timeStr, { time: timeStr });
-            chartMap.get(timeStr)[meter.type] = v.value;
+            if (v.value !== null) {
+              const timeStr = v.date.split(' ')[1].substring(0, 5);
+              if (chartMap.has(timeStr)) {
+                chartMap.get(timeStr)[meter.type] = v.value;
+              }
+            }
          });
       });
       const chartData = Array.from(chartMap.values()).sort((a, b) => a.time.localeCompare(b.time));
@@ -353,7 +364,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
               <div style={{ color: 'var(--text-muted)', fontSize: '1.2rem', marginBottom: '15px' }}>Producción FV en vivo</div>
               <div className="gauge-container">
                 <div style={{ fontSize: '3rem', fontWeight: 700, lineHeight: 1 }}>
-                  {((data.flow.PV?.currentPower || 0) * (siteId === 'DEMO' ? 1000 : 1)).toFixed(0)}
+                  {((data.flow.PV?.currentPower || 0) * 1000).toFixed(0)}
                 </div>
                 <div style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginTop: '5px' }}>W</div>
               </div>
@@ -372,7 +383,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
                 <div className="metric-icon"><Sun size={24} /></div>
               </div>
               <div className="metric-value">
-                {((data.flow.PV?.currentPower || 0) * (siteId === 'DEMO' ? 1 : 0.001)).toFixed(2)} <span className="metric-unit">kW</span>
+                {((data.flow.PV?.currentPower || 0)).toFixed(2)} <span className="metric-unit">kW</span>
               </div>
               <div className="metric-footer">Paneles solares ahora</div>
             </div>
@@ -383,7 +394,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
                 <div className="metric-icon"><Home size={24} /></div>
               </div>
               <div className="metric-value">
-                {((data.flow.LOAD?.currentPower || 0) * (siteId === 'DEMO' ? 1 : 0.001)).toFixed(2)} <span className="metric-unit">kW</span>
+                {((data.flow.LOAD?.currentPower || 0)).toFixed(2)} <span className="metric-unit">kW</span>
               </div>
               <div className="metric-footer">Demanda actual de la vivienda</div>
             </div>
@@ -393,7 +404,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
                 <div className="metric-icon"><Zap size={24} /></div>
               </div>
               <div className="metric-value">
-                {Math.abs((data.flow.GRID?.currentPower || 0) * (siteId === 'DEMO' ? 1 : 0.001)).toFixed(2)} <span className="metric-unit">kW</span>
+                {Math.abs((data.flow.GRID?.currentPower || 0)).toFixed(2)} <span className="metric-unit">kW</span>
               </div>
               <div className="metric-footer">
                 {(data.flow.GRID?.currentPower || 0) >= 0 ? 'Comprando a la compañía' : 'Vendiendo excedentes'}
@@ -474,7 +485,7 @@ function Dashboard({ siteId, apiKey, onReset }: DashboardProps) {
           </div>
 
           {/* SECTION 3: Interactive 24h Chart */}
-          <h3 style={{ margin: '2rem 0 1rem', color: 'var(--text-muted)' }}>Curva de Producción y Consumo (Últimas 24h)</h3>
+          <h3 style={{ margin: '2rem 0 1rem', color: 'var(--text-muted)' }}>Curva de Producción y Consumo (Avui)</h3>
           <div className="glass-panel chart-panel">
             {data.chartData && data.chartData.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
