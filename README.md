@@ -6,7 +6,8 @@ A beautiful, responsive, and advanced web dashboard for monitoring your SolarEdg
 - **Real-Time PV Monitoring:** Instantly track your solar generation, home consumption, and grid status.
 - **Premium UI / UX:** Features a modern glassmorphic design, subtle glowing animations, and responsive mobile-first layouts.
 - **Abstract Weather Graphics:** Built-in custom SVG weather widget that uses the Open-Meteo API to render abstract, glowing weather states (Clear, Rainy, Stormy, etc.) mapped dynamically to your location.
-- **Interactive 24h Charts:** Visualize your day's production versus consumption with interactive area charts.
+- **Intelligent 24h Progress Charts:** Visualizes today's production versus consumption with interactive area charts that show the full day's timeline and gracefully fill in as the day progresses.
+- **Accurate Grid Tracking:** Parses internal API connections to definitively calculate grid import and export polarity.
 - **Demo Mode:** Don't have your API key yet? Run the app in Demo Mode to showcase the UI with simulated solar power flow.
 
 ## 🚀 Getting Started
